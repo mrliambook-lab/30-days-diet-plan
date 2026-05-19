@@ -1,0 +1,8 @@
+{
+  "name": "Lumina: 30-Day Glow Up",
+  "description": "A premium weight loss companion with personalized diet plans, progress tracking, and daily motivation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

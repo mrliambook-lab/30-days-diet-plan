@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Core user measurements and goals",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "currentWeight": { "type": "number" },
+        "targetWeight": { "type": "number" },
+        "height": { "type": "number" },
+        "dailyCalorieGoal": { "type": "number" },
+        "dailyWaterGoal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "currentWeight", "targetWeight"]
+    },
+    "DailyLog": {
+      "title": "Daily Log",
+      "description": "Daily tracking of calories, water, and exercise",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "caloriesConsumed": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "waterIntake": { "type": "number" },
+        "weight": { "type": "number" },
+        "completedTasks": { "type": "array" }
+      },
+      "required": ["userId", "date"]
+    },
+    "DietProgress": {
+      "title": "Diet Progress",
+      "description": "Tracking the 30-day plan progress",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "currentDay": { "type": "number" },
+        "completedDays": { "type": "array" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "currentDay"]
+    }
+  },
+  "firestore": {
+    "profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual user profiles"
+    },
+    "dailyLogs/{logId}": {
+      "schema": "DailyLog",
+      "description": "Daily metrics indexed by userId_date"
+    },
+    "progress/{userId}": {
+      "schema": "DietProgress",
+      "description": "The user's journey through the 30-day plan"
+    }
+  }
+}
